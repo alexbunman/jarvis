@@ -56,6 +56,8 @@ def _hue_requete(chemin, methode="GET", corps=None):
 def charger_pieces_hue():
     """Recupere les pieces (groups) du pont pour pouvoir les nommer a la voix."""
     _PIECES_HUE.clear()
+    if not (HUE_PONT and HUE_CLE):
+        return  # Hue non configure : rien a charger, pas de message d'erreur
     try:
         groupes = _hue_requete("groups")
     except Exception as e:

@@ -69,7 +69,9 @@ BLOC = 1280                # 80 ms @ 16 kHz (trame attendue par openWakeWord)
 CAPTURE_TAUX = TAUX
 BLOC_CAPTURE = BLOC
 
-SEUIL_REVEIL = config.reglage("assistant.seuil_reveil", 0.5)   # sensibilite du mot d'activation
+SEUIL_REVEIL = config.reglage("assistant.seuil_reveil", 0.5)
+# Diagnostic du mot d'activation : JARVIS_DEBUG_REVEIL=1 affiche les scores et l'audio perdu.
+_DEBUG_REVEIL = os.environ.get("JARVIS_DEBUG_REVEIL") == "1"   # sensibilite du mot d'activation
 SEUIL_INTERRUPTION = config.reglage("assistant.seuil_interruption", 0.7)  # couper Jarvis pendant qu'il parle (le micro entend aussi l'enceinte)
 # Seuils de NIVEAU (RMS) : dependent du gain du micro. Valeurs par defaut calees
 # sur un micro moyen, MAIS auto-calibrees au demarrage selon le bruit ambiant
@@ -951,7 +953,9 @@ def _vers_16k(bloc):
 def lire_bloc(flux):
     """Lit un bloc du micro et renvoie ~80 ms d'audio 16 kHz mono float32,
     en rééchantillonnant si le micro ne capture pas nativement en 16 kHz."""
-    bloc, _ = flux.read(BLOC_CAPTURE)
+    bloc, debordement = flux.read(BLOC_CAPTURE)
+    if debordement and _DEBUG_REVEIL:
+        print("  [reveil debug] audio perdu : la boucle micro n'a pas suivi")
     return _vers_16k(bloc.flatten())
 
 
@@ -1546,6 +1550,9 @@ def main():
 
                 scores = reveil.predict((bloc * 32767).astype(np.int16))
                 score_reveil = max(scores.values())
+                if _DEBUG_REVEIL and score_reveil >= 0.1:
+                    print(f"  [reveil debug] score={score_reveil:.2f} "
+                          f"(seuil {SEUIL_REVEIL})")
                 if score_reveil < SEUIL_REVEIL:
                     continue
                 reveil.reset()
