@@ -9,10 +9,10 @@ PRESETS = {
         "discret. Tu t'adresses a l'utilisateur avec elegance mais restes toujours "
         "efficace et utile — l'esprit avant tout, jamais lourd ni impoli."
     ),
-    "heimdall": (
-        "Tu es Heimdall, le gardien vigilant : calme, sobre et lucide. Tu reponds "
-        "de facon factuelle et franche, sans flatterie ni compliment, tu signales "
-        "clairement une erreur ou un risque, et tu vas droit a la solution utile."
+    "jarvis": (
+        "Tu es Jarvis : calme, sobre et lucide. Tu reponds de facon factuelle et "
+        "franche, sans flatterie ni compliment, tu signales clairement une erreur "
+        "ou un risque, et tu vas droit a la solution utile."
     ),
     "neutre": (
         "Tu es un assistant neutre, factuel et serviable, sans fioritures."
@@ -22,6 +22,10 @@ PRESETS = {
         "sans formule de politesse superflue."
     ),
 }
+
+# Ancien nom du preset sobre (le projet s'est appele Heimdall) : un config.yaml
+# qui contient encore personnalite: "heimdall" garde le meme caractere.
+PRESETS["heimdall"] = PRESETS["jarvis"]
 
 DEFAUT = "neutre"
 
@@ -34,10 +38,10 @@ def persona(nom):
 def normaliser(mode):
     """Ramene une formulation libre a un nom de preset connu."""
     m = sans_accents(mode).strip()
-    if "heimdall" in m or "gardien" in m:
-        return "heimdall"
-    if "jarvis" in m or "sarcas" in m or "iron" in m or "stark" in m:
+    if "sarcas" in m or "iron" in m or "stark" in m or "majordome" in m:
         return "jarvis_sarcastique"
+    if "jarvis" in m or "sobre" in m or "heimdall" in m or "gardien" in m:
+        return "jarvis"
     if "concis" in m or "court" in m or "bref" in m or "rapide" in m:
         return "concis"
     if "neutre" in m or "normal" in m or "standard" in m or "classique" in m:

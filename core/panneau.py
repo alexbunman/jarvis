@@ -548,7 +548,7 @@ def _reglages():
         "elevenlabs_modele": reglage("elevenlabs.modele", "eleven_flash_v2_5"),
         "elevenlabs": _elevenlabs_voix(),
         "entrees": entrees, "sorties": sorties,
-        "personnalites": ["jarvis_sarcastique", "neutre", "concis"],
+        "personnalites": ["jarvis", "jarvis_sarcastique", "neutre", "concis"],
     }
 
 

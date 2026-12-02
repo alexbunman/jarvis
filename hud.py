@@ -40,7 +40,7 @@ from pathlib import Path
 PORT = 8770
 _FICHIER_HTML = Path(__file__).parent / "hud.html"
 # <title> de hud.html : sert a retrouver la fenetre du HUD parmi les autres.
-TITRE_FENETRE = "HEIMDALL · Veille"
+TITRE_FENETRE = "JARVIS · Veille"
 # Une fenetre fermee n'est rouverte qu'une fois par minute au plus.
 _DELAI_REOUVERTURE = 60.0
 # Secondes entre deux battements du flux (et verifications de version de la page).
@@ -374,7 +374,7 @@ def _tester_voix():
 
     def _jouer():
         try:
-            voix.parler("Test de la voix Heimdall. Tout fonctionne.")
+            voix.parler("Test de la voix Jarvis. Tout fonctionne.")
         except Exception as e:
             print(f"[hud] test vocal en echec : {type(e).__name__}")
         finally:

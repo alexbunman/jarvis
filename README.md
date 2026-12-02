@@ -1,7 +1,7 @@
-# 🛡️ Heimdall — assistant vocal local
+# 🤖 Jarvis — assistant vocal local
 
-> **Heimdall** est mon adaptation personnelle de [jarvis-assistant-vocal](https://github.com/sosoj92/jarvis-assistant-vocal) de **sosoj92** (licence MIT, copyright conservé dans [LICENSE](LICENSE)).
-> L'assistant se présente sous le nom Heimdall (personnalité `heimdall`, titres des fenêtres, HUD). Le mot d'activation reste **« Hey Jarvis »** tant qu'aucun modèle « Hey Heimdall » n'est entraîné, et les fichiers internes gardent le nom `jarvis` pour rester compatibles avec le projet d'origine. Lancement : `lancer_heimdall.bat`.
+> Ce dépôt est mon adaptation personnelle de [jarvis-assistant-vocal](https://github.com/sosoj92/jarvis-assistant-vocal) de **sosoj92** (licence MIT, copyright conservé dans [LICENSE](LICENSE)).
+> L'assistant se présente sous le nom Jarvis, avec une personnalité sobre par défaut (`jarvis` : factuelle, sans flatterie) ; le majordome d'origine reste disponible (`jarvis_sarcastique`). Mot d'activation : **« Hey Jarvis »**. Lancement : `lancer_jarvis.bat`.
 
 *[English version](README.en.md)*
 

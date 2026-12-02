@@ -1,7 +1,7 @@
-# 🛡️ Heimdall — local voice assistant
+# 🤖 Jarvis — local voice assistant
 
-> **Heimdall** is my personal adaptation of [jarvis-assistant-vocal](https://github.com/sosoj92/jarvis-assistant-vocal) by **sosoj92** (MIT license, copyright kept in [LICENSE](LICENSE)).
-> The assistant introduces itself as Heimdall (`heimdall` personality, window titles, HUD). The wake word is still **"Hey Jarvis"** until a "Hey Heimdall" model is trained, and internal files keep the `jarvis` name for compatibility with the original project. Launch with `lancer_heimdall.bat`.
+> This repository is my personal adaptation of [jarvis-assistant-vocal](https://github.com/sosoj92/jarvis-assistant-vocal) by **sosoj92** (MIT license, copyright kept in [LICENSE](LICENSE)).
+> The assistant introduces itself as Jarvis, with a sober personality by default (`jarvis`: factual, no flattery); the original butler is still available (`jarvis_sarcastique` preset). Wake word: **"Hey Jarvis"**. Launch with `lancer_jarvis.bat`.
 
 *[Version française](README.md)*
 

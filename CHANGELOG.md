@@ -4,7 +4,18 @@ Toutes les évolutions notables de Jarvis. Format inspiré de
 [Keep a Changelog](https://keepachangelog.com/fr/) ; versionnage
 [SemVer](https://semver.org/lang/fr/).
 
-## [Non publié] — Heimdall
+## [Non publié] — retour au nom Jarvis
+
+### Modifié
+- Le projet reprend le nom **Jarvis** (« Heimdall » était difficile à prononcer
+  à la voix) : titres des fenêtres `.bat`, HUD, cockpit, panneau et README.
+- La personnalité sobre (factuelle, sans flatterie) s'appelle désormais `jarvis`
+  et reste le défaut ; `heimdall` est conservé comme alias pour les anciens
+  `config.yaml`. Le majordome d'origine reste disponible (`jarvis_sarcastique`,
+  « mode sarcastique »).
+- Supprimé : `lancer_heimdall.bat` (utiliser `lancer_jarvis.bat`).
+
+## Heimdall (historique)
 
 ### Modifié
 - L'assistant se présente sous le nom **Heimdall** : nouvelle personnalité
